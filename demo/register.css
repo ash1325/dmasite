@@ -1,0 +1,39 @@
+.registration{--accent:#83502b;--soft:#f3ebe1;max-width:810px;margin:auto;background:#fff;padding:clamp(22px,4vw,55px);border:1px solid #87745430}
+.smart .registration{--accent:#24536d;--soft:#edf4f7}
+.registration [hidden]{display:none}
+.registration :is(input,select,textarea,button,a,summary){scroll-margin-top:180px}
+.regSteps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:0;margin:0;text-align:center}
+.regSteps li{padding-bottom:12px;color:#6d6b66;border-bottom:3px solid #deddda}
+.regSteps [aria-current]{font-weight:bold;color:var(--accent);border-color:currentColor}
+.demoNote{font-size:13px;color:#625e58;margin:22px 0 34px}
+.registration fieldset{min-width:0;margin:0;padding:0;border:none}
+.registration legend,.registration h2{font-size:20px;font-weight:600;padding:0;margin:0 0 14px}
+.regTypes{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.regTypes label{cursor:pointer;margin:0;display:flex;align-items:center;gap:12px;border:1px solid #bcbab6;padding:22px 16px;font-size:13px}
+.regTypes strong{display:block;font-size:17px;margin-bottom:4px}
+.regTypes svg{margin-left:auto;fill:none;stroke:currentColor;stroke-width:1.5;width:34px;flex:none}
+.regTypes label:has(:checked){color:var(--accent);border-color:currentColor;box-shadow:inset 0 0 0 1px;background:var(--soft)}
+.registration input:is([type=radio],[type=checkbox]){width:18px;height:18px;accent-color:var(--accent);margin:0;flex:none}
+.bizInfo{border-left:3px solid var(--accent);margin-top:24px;padding:16px 22px;background:var(--soft)}
+.bizInfo summary,.registration a:not(.cta),#sample,#editReg{text-decoration:underline;text-underline-offset:4px;color:var(--accent)}
+.regHead{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:38px 0 22px;border-bottom:1px solid #ccc}
+.regHead button{margin-bottom:12px}
+.registration fieldset+fieldset{margin-top:32px}
+.registration #profile legend,.registration #companyFields legend{color:var(--accent);font-size:16px;margin:0}
+.registration fieldset:not(:first-child) label{margin:18px 0;font-weight:600}
+.registration :is(input:not([type=radio],[type=checkbox]),textarea,select){display:block;width:100%;padding:12px 14px;border:1px solid #bdbcb9;border-radius:4px;font:normal 16px/1.6 sans-serif;background:white;color:var(--ink);margin-top:6px}
+.consent{display:flex;justify-content:center;gap:10px;align-items:center;margin:32px 0 20px;cursor:pointer}
+.registration .cta{display:block;margin:16px auto;width:min(100%,360px);text-align:center}
+#regDone,#regConfirm{text-align:center}
+#regConfirm dl{display:grid;grid-template-columns:34% 1fr;text-align:left;margin:24px 0 40px}
+#regConfirm :is(dt,dd){margin:0;padding:14px;border-bottom:1px solid #8884;overflow-wrap:anywhere;white-space:pre-wrap}
+#regConfirm dt{background:var(--soft)}
+@media(max-width:760px){
+ .registration{padding:22px 15px}
+ .regTypes{grid-template-columns:1fr;gap:10px}
+ .regTypes label{padding:14px}
+ .regSteps{font-size:12px}
+ .registration legend,.registration h2{font-size:17px}
+ .regHead{gap:0}
+ #regConfirm dl{display:block}
+}

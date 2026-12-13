@@ -1,0 +1,39 @@
+.inquiry{max-width:870px;margin:auto;--edge:1px solid #89745e40;--soft:#f2eade;--tone:#76461f;text-align:center}
+.smart .inquiry{--soft:#edf3f6;--tone:#33596f;--round:14px}
+.inquiry [hidden]{display:none}
+.preHelp{background:var(--soft);padding:26px 5%;border-radius:var(--round,0)}
+.preHelp strong{font:600 20px var(--face)}
+.preHelp p{margin:10px 0}
+.inquiry a:not(.cta),#revise{text-decoration:underline;text-underline-offset:4px;color:var(--tone)}
+.preHelp a{display:inline-block;margin:6px 14px}
+.steps{display:flex;list-style:none;margin:44px 0 20px;padding:0;counter-reset:step}
+.steps li{flex:1;border-bottom:2px solid #8885;padding:12px 0;color:#675f56}
+.steps li:before{counter-increment:step;content:counter(step);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#85858525;margin-right:10px}
+.steps [aria-current]{color:var(--ink);font-weight:bold;border-color:var(--tone)}
+.steps [aria-current]:before{background:var(--tone);color:white}
+.notice{font-size:13px;color:var(--tone);margin-bottom:26px}
+.inquiry fieldset{border:none;padding:0;min-width:0;margin:0}
+.formLine,.inquiry dl{display:grid;grid-template-columns:33% minmax(0,1fr);text-align:left;align-items:center}
+.formLine{padding:19px 0;border-top:var(--edge)}
+.formLine legend{float:left;width:100%;padding:0}
+.formLine>label,.formLine legend{display:flex;justify-content:space-between;align-items:center;gap:6px;font-weight:600}
+.formLine>label:after,.formLine legend:after{content:"必須";color:#953c2b;font-size:11px;background:#fbe9df;flex:none;padding:1px 7px;margin-right:22px}
+.choices,.zipCode{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.inquiry input,.inquiry textarea{accent-color:var(--tone);font:inherit;font-size:16px}
+.inquiry input:not([type=radio],[type=checkbox]),.inquiry textarea{width:100%;min-width:0;background:white;color:var(--ink);border:1px solid #aaa9;padding:10px 12px;border-radius:var(--round,2px)}
+.inquiry textarea{resize:vertical}
+.inquiry .zipCode input[name]{max-width:84px}
+.zipCode{margin-bottom:10px;gap:10px}
+.inquiry .cta,#revise{padding:15px 30px;margin:12px}
+.inquiry dt,.inquiry dd{padding:15px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+.inquiry dt{background:var(--soft);align-self:stretch}
+.inquiry h2{font-size:24px;margin:32px 0}
+@media(max-width:720px){
+ .formLine,.inquiry dl{display:block}
+ .formLine legend,.formLine>label{justify-content:start;margin-bottom:10px}
+ .formLine .choices{clear:both;gap:12px}
+ .steps li{font-size:12px}
+ .steps li:before{display:grid;margin:0 auto 6px}
+ .notice{text-align:left}
+ .inquiry .cta{width:100%;margin:12px 0}
+}

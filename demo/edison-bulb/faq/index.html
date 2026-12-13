@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>よくある質問 | Edison Bulb</title>
+<link rel="stylesheet" href="/style.css">
+</head><body class=""><div class="mast"><nav class="brands" aria-label="ブランド切り替え">
+ <button aria-pressed="true">エジソンバルブ</button><button aria-pressed="false">エジソンスマート</button>
+</nav>
+<header><a id="logo" href="/edison-bulb/"><img src="/brand/bulb.svg" alt="Edison Bulb"></a>
+<nav aria-label="ブランドメニュー"><a id="about" href="/edison-bulb/about/">製品について</a><a id="catalog" href="/edison-bulb/products/">製品一覧</a><a id="support" href="/edison-bulb/faq/" aria-current="page">よくある質問</a><a id="manualNav" hidden="">Web取扱説明書</a></nav>
+<a id="login" data-entry href="/edison-bulb/login/">ログイン</a>
+<button id="bag" aria-label="カート（0点）" aria-haspopup="dialog">
+ <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d="M2 3h3l2.6 12h11.3L22 6H6"></path>
+  <circle cx="9" cy="20" r="1.3"></circle><circle cx="18" cy="20" r="1.3"></circle>
+ </svg><span id="count"></span>
+</button></header></div>
+<div id="productPage" role="main"><nav class="crumbs" aria-label="パンくずリスト"><ol>
+ <li><a href="/edison-bulb/">Edison Bulb トップ</a></li>
+ 
+ <li aria-current="page">よくある質問</li></ol></nav>
+ <div class="pageTitle"><small>Edison Bulb</small><h1>よくある質問</h1></div>
+ <div class="faqPage">
+ <form role="search" onsubmit="event.preventDefault();searchFAQ($('#query').value);$('#matches').focus()">
+ <div class="searchBar"><input id="query" type="search" aria-label="よくある質問を検索" placeholder="例　口金 サイズ" oninput="searchFAQ(this.value)"><button class="cta">検索</button></div>
+ <strong>よく検索されるワード</strong>
+ <div class="keywords"><button type="button" aria-pressed="false" onclick="searchFAQ(this.textContent)">口金</button><button type="button" aria-pressed="false" onclick="searchFAQ(this.textContent)">E26</button><button type="button" aria-pressed="false" onclick="searchFAQ(this.textContent)">調光器</button><button type="button" aria-pressed="false" onclick="searchFAQ(this.textContent)">明るさ</button><button type="button" aria-pressed="false" onclick="searchFAQ(this.textContent)">ガラス</button><button type="button" aria-pressed="false" onclick="searchFAQ(this.textContent)">発送</button><button type="button" aria-pressed="false" onclick="searchFAQ(this.textContent)">在庫</button><button type="button" aria-pressed="false" onclick="searchFAQ(this.textContent)">領収書</button></div></form>
+ <div id="matches" tabindex="-1" hidden=""><div class="resultHead"><strong role="status"></strong><button onclick="searchFAQ('');$('#query').focus()">検索をクリア ×</button></div><div id="found"></div></div>
+ <div id="topFAQ"><h2>よく見られている質問</h2><details><summary><b>Q</b><span>口金のE17とE26はどう違いますか？</span></summary><p>数字は口金の直径の目安です。E17は約17mm、E26は約26mmです。照明器具に記載された口金と同じサイズを選んでください。</p></details><details><summary><b>Q</b><span>調光器は使えますか？</span></summary><p>電球の「調光器対応」表示と、調光器がLEDに対応しているかを確認してください。組み合わせに迷ったら、電球と調光器の型番を添えてご相談ください。</p></details><details><summary><b>Q</b><span>電球の明るさはどのように選べばいいですか？</span></summary><p>明るさの目安は全光束（ルーメン）です。今の電球の値と比べてください。部屋全体を照らす場合は、複数の灯りを組み合わせる方法もあります。</p></details><details><summary><b>Q</b><span>注文した商品はいつ発送されますか？</span></summary><p>公式ショップでは、平日15時までに入金確認が済んだ注文は原則当日または翌営業日に発送されます。休業日や一部のメーカー直送品は対象外です。</p></details></div>
+ <h2>カテゴリーから探す</h2>
+ <div class="topics"><button data-group="0" aria-pressed="false" onclick="openGroup(0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M9 15c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8Z"></path></svg><strong>エジソンバルブLED</strong><span>口金・明るさ・調光器</span></button><button data-group="2" aria-pressed="false" onclick="openGroup(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18l-1 14H4ZM8 10V6a4 4 0 0 1 8 0v4"></path></svg><strong>ショッピング</strong><span>発送・在庫・領収書</span></button><button data-group="1" aria-pressed="false" onclick="openGroup(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8Q12 0 22 8M5 12Q12 6 19 12M8 16Q12 12 16 16M11 20h2"></path></svg><strong>エジソンスマート</strong><span>接続・アプリ・説明書</span></button><button data-group="3" aria-pressed="false" onclick="openGroup(3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2ZM10 8l6 4-6 4Z"></path></svg><strong>使い方の画像・動画</strong><span>スマート製品の操作方法</span></button></div>
+ <div id="groupRows" tabindex="-1"></div>
+ </div>
+ <div class="faqContact" id="contact">
+ <picture><source media="(max-width:760px)" srcset="/brand/contact-sp.jpg"><img src="/brand/contact-pc.jpg" alt=""></picture>
+ <div><h2>お問い合わせ</h2>
+ <p>エジソンバルブLEDについてのご質問は、<br>メールでお気軽にお問い合わせください。</p>
+ <p>デザイン設計会社・小売店・販売代理店様からの<br>お問い合わせもお待ちしております。</p>
+ <a href="../contact/">メールお問い合わせ　→</a></div>
+ </div></div><footer style="background-image: url(&quot;/brand/wave.png&quot;);">
+ <div class="footTop">
+ <a href="/edison-bulb/"><img src="/brand/bulb.svg" alt="Edison Bulb トップ"></a>
+ <button onclick="resetFAQ()">質問を検索する　↑</button>
+ <button onclick="scrollTo(0,0)">ページ上部へ ↑</button></div>
+ <nav class="footNav" aria-label="フッターナビ">
+ <div><b>LINE UP</b><a href="/edison-bulb/products/">製品一覧</a>
+ <a href="/edison-bulb/products/101/">E26 チューブ ゴールド</a><a href="/edison-bulb/products/103/">E26 GLOBE クリア</a><a href="/edison-bulb/products/106/">E17 ミニGLOBE ゴールド</a></div>
+ <div><b>PRODUCT</b><a href="/edison-bulb/about/">製品について</a><a href="/edison-bulb/#gallery">ギャラリー</a><a href="/edison-bulb/#feature">特集記事</a>
+ <a href="/edison-smart/">Edison Smart →</a></div>
+ <div><b>SUPPORT</b><button onclick="resetFAQ()">よくある質問</button><a href="/edison-bulb/contact/">お問い合わせ</a>
+ <a href="https://edison-led.co.jp/shopping-guide/" target="_blank" rel="noopener">ショッピングガイド ↗</a><a href="/edison-bulb/register/?type=business">法人のお客様・取引申請</a>
+ <a data-entry href="/edison-bulb/login/">会員登録・ログイン</a></div>
+ <div><b>NEWS</b><a href="https://edison-led.co.jp/news/" target="_blank" rel="noopener">お知らせ一覧 ↗</a><a href="https://www.instagram.com/edisonled/" target="_blank" rel="noopener">Instagram ↗</a><a href="https://www.dma-int.jp/" target="_blank" rel="noopener">会社概要 ↗</a></div>
+ </nav>
+ <div class="footBottom"><span>株式会社ディーエムエー</span><a href="https://edison-led.co.jp/law/" target="_blank" rel="noopener">特定商取引法表記 ↗</a><a href="https://edison-led.co.jp/privacy-policy/" target="_blank" rel="noopener">個人情報保護方針 ↗</a></div>
+ <p>面接用プロトタイプ　／　仕様・価格・取引条件は仮設定です。注文・送信は行われません。<br>商品写真　<a href="https://edison-led.co.jp/" target="_blank" rel="noopener">Edison Bulb 公式サイト ↗</a></p></footer>
+<dialog><button id="closeBtn" aria-label="閉じる">×</button><article></article></dialog>
+<dialog id="diagram"><button aria-label="閉じる" onclick="this.closest('dialog').close()">×</button><div><img alt=""></div></dialog>
+
+<script src="/js/store.js"></script><script src="/js/faq.js"></script></body></html>
