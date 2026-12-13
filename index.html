@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<head><meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edison Bulb / Edison Smart</title>
+<script>
+// 旧デモのブックマークから、各HTMLへ転送する。
+function destination(hash){
+ const [route,query]=hash.slice(1).split('?')
+ const [brand,page,category,...parts]=route.split('/')
+ const match=route.match(/^product-(\d+)$/)
+ if(match){
+  const id=Number(match[1])
+  if(![101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117, 118, 372, 374, 377, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512].includes(id))return '/dmasite/edison-bulb/products/'
+  return ([107, 108, 109, 110, 111, 112, 116, 117, 118].includes(id)?'/dmasite/edison-smart/':'/dmasite/edison-bulb/')+'products/'+id+'/'
+ }
+ const root=brand==='smart'?'/dmasite/edison-smart/':'/dmasite/edison-bulb/'
+ if(page==='gallery'||page==='feature')return root+'#'+page
+ if(page==='about'||page==='faq')return root+page+'/'
+ if(page==='products'){
+  const params=new URLSearchParams(query)
+  if(category)params.set('category',category)
+  return root+'products/'+(params.size?'?'+params:'')
+ }
+ if(page==='manual'&&brand==='smart'){
+  const path=[category,...parts].filter(Boolean)
+  if(path.every(x=>/^[\w-]+$/.test(x)))return root+'manual/'+(path.length?path.join('/')+'/':'')
+ }
+ return root
+}
+location.replace(destination(location.hash))
+</script>
+</head>
+<body><a href="/dmasite/edison-bulb/">Edison Bulb</a>　<a href="/dmasite/edison-smart/">Edison Smart</a></body>
+</html>

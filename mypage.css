@@ -1,0 +1,40 @@
+.my{max-width:900px;margin:auto;--border:1px solid #877a6e40;--wash:#f3ebe0;--accent:#855127;overflow-wrap:anywhere}
+.smart .my{--wash:#eef2f4;--accent:#375667}
+.myIntro,.mySummary,.myMeta,.myControls,.myFav,.myLinks:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.myIntro strong{font:500 21px var(--face);vertical-align:middle}
+#kind{background:var(--wash);color:var(--accent);font-size:12px;padding:5px 10px;margin-right:14px}
+#exitMember,.myFav button,.myControls button:not(.myBtn){text-decoration:underline;text-underline-offset:4px;font-size:13px;padding:10px 0}
+.myLinks:not([hidden]){justify-content:flex-start;gap:18px;color:var(--accent);font-size:13px;margin-top:10px}
+.myTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:24px 0;border-bottom:var(--border)}
+.myTabs a{text-align:center;font-weight:600;padding:15px 0;font-size:15px}
+.myTabs [aria-current=page],.myBtn{background:var(--ink);color:var(--paper)}
+.myCard{border:var(--border);background:#fff;margin-bottom:22px;padding:0 28px}
+.myMeta{background:var(--wash);margin:0 -28px;padding:12px 28px;justify-content:flex-start;font-size:13px}
+.myMeta span{margin-left:auto;color:var(--accent);font-weight:bold}
+.myItem{display:flex;align-items:center;gap:24px;padding:22px 0}
+.myItem img{width:112px;height:112px;object-fit:cover}
+.myItem b,.myItem small,.myItem span{display:block}
+.myItem small,.myItem span{color:var(--accent);letter-spacing:.04em}
+.myItem b{font-size:16px}
+.myItem span{font-size:12px;margin-top:6px}
+.mySummary{padding:16px 0;border-top:var(--border);font-size:13px}
+.mySummary b{font-size:20px}
+.myBtn{display:inline-block;min-width:185px;padding:12px 20px;text-align:center;font-weight:bold}
+.myBtn:hover{opacity:.8}
+.myNote{font-size:12px;opacity:.75}
+.myEmpty{padding:44px 14px;text-align:center}
+.myForm label{display:grid;grid-template-columns:26% 1fr;align-items:center;border-bottom:var(--border);padding:15px 0}
+.myForm input{min-width:0;border:1px solid #999;padding:10px;font-size:16px}
+.myControls{justify-content:center;gap:24px;padding:24px 0}
+@media(max-width:650px){
+ .myTabs a,.myMeta{font-size:12px}
+ .myIntro strong{font-size:16px}
+ .myCard{padding-inline:14px}
+ .myMeta{margin:0 -14px;padding:11px 12px;gap:7px}
+ .myItem{gap:14px;padding:16px 0}
+ .myItem img{width:84px;height:88px}
+ .myItem b{font-size:14px}
+ .mySummary .myBtn{width:100%}
+ .myForm label{grid-template-columns:100%;gap:4px}
+ .myFav{gap:0}
+}
