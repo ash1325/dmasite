@@ -11,7 +11,7 @@ if not re.fullmatch(r"[A-Za-z0-9_.-]+", name) or name in (".", ".."):
     raise ValueError("Invalid repository name")
 shutil.copytree(root / "demo", output, ignore=shutil.ignore_patterns("README.md", "before", "compare"))
 # Include dynamic JS templates and CSS URLs, leaving external domains intact.
-route = re.compile(r"""(?<=["'`(])/(?=edison-|img/|pages/|brand/|video/|js/|[a-z]+\.css)""")
+route = re.compile(r"""(?:(?<=["'`(])|(?<=&quot;))/(?=edison-|img/|pages/|brand/|video/|js/|[a-z]+\.css)""")
 for path in output.rglob("*"):
     if path.suffix in {".html", ".css", ".js"}:
         text = route.sub("/" + name + "/", path.read_text(encoding="utf8"))
