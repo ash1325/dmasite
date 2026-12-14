@@ -1,0 +1,23 @@
+.helpVote{--tone:#804720;--wash:#f4ece2;margin:20px 0 0 32px;background:var(--wash);padding:20px 24px;color:var(--tone);font:14px/1.7 sans-serif;letter-spacing:normal}
+.smart .helpVote{--tone:#265574;--wash:#edf4f8;border-radius:16px}
+.topicMain .helpVote{margin:36px 0 0}
+.helpVote [hidden]{display:none}
+.voteLine,.voteButtons,.voteWhy [role=group]{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.voteLine{gap:12px 28px}
+.helpVote button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:white;border:1px solid currentColor;padding:8px 14px;font:inherit;color:inherit;border-radius:5px;min-height:44px}
+.smart .helpVote button{border-radius:24px}
+.voteButtons button{min-width:100px;font-weight:bold}
+.voteButtons [data-vote=no] svg{transform:rotate(180deg)}
+.helpVote button:is(:hover,:focus-visible){outline:2px solid currentColor;outline-offset:2px}
+.helpVote button[aria-pressed=true]{background:var(--tone);color:white;border-color:var(--tone);outline-color:var(--tone)}
+.helpVote{text-align:center;scroll-margin-top:12px}
+.voteWhy,.voteContact{border-top:1px solid #8885;margin-top:16px;padding-top:16px}
+.voteWhy [role=group]{margin-top:12px;gap:8px}
+.voteWhy button{font-size:13px;min-height:40px;border-color:#879096}
+.helpVote [role=status]:not(:empty){margin-top:12px}
+.helpVote a{color:inherit;font-weight:bold;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:600px){
+ .helpVote{margin-left:0;padding:18px 8px;font-size:13px}
+ .voteButtons button{min-width:90px}
+ .voteWhy button{padding:7px 10px}
+}
