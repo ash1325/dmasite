@@ -188,9 +188,9 @@ function syncStore(){
  $('.unit + p').textContent=(wholesale()?lot+'点単位で発注・卸条件は仮設定':'1点から購入可能')+'。区分を変更するとカートは空になります。'
  const units=$('#units')
  if(units.dataset.lot!==String(lot)||units.dataset.trade!==String(wholesale())){units.dataset.lot=lot;units.dataset.trade=wholesale();units.replaceChildren(...Array.from({length:bulkItem(current)?30:10},(_,i)=>new Option((i+1)*lot+'点',(i+1)*lot)))}
- $('.save').textContent=activeFavorites().has(current)?'♥ お気に入りから外す':'♡ お気に入りに追加'
- $('.productView .favorites').hidden=false
- $('.productView .favorites').onclick=openFavorites
+ const selected=activeFavorites().has(current)
+ $('.save').setAttribute('aria-pressed',String(selected))
+ $('.save span').textContent=selected?'お気に入りから外す':'お気に入りに追加'
  updateAmount()
 }
 function restore(){
