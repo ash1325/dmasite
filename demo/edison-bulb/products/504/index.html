@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>E26 ノスタルジア GLOBE ゴールド | Edison Bulb</title>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v=1214a">
 </head><body class=""><div class="mast"><nav class="brands" aria-label="ブランド切り替え">
  <button aria-pressed="true">エジソンバルブ</button><button aria-pressed="false">エジソンスマート</button>
 </nav>
@@ -28,11 +28,18 @@
  <p>1点から購入可能。区分を変更するとカートは空になります。</p>
  <label>数量　<select id="units" onchange="updateAmount()"><option value="1">1点</option><option value="2">2点</option><option value="3">3点</option><option value="4">4点</option><option value="5">5点</option><option value="6">6点</option><option value="7">7点</option><option value="8">8点</option><option value="9">9点</option><option value="10">10点</option></select></label>
  <div id="bulkHint" aria-live="polite" hidden></div><button class="cta" onclick="add()" id="buy">カートに入れる　¥2,640</button>
- <button class="line save" onclick="saveProduct(24)">♡ お気に入りに追加</button><button class="favorites" hidden onclick="account()">お気に入りを見る →</button>
- 
- <a class="line" href="#productFAQ">この製品のよくある質問　↓</a>
- 
- <button class="line" onclick="itemIndex=24;help()">購入前の確認・取扱説明書　→</button></div></div><div class="productExtra">
+ <div class="productTools">
+  <div class="wishActions">
+   <button type="button" class="save" aria-pressed="false" onclick="saveProduct(24)"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 21 3.5 12.4C-1.8 6.5 6.2-.8 12 5.8 17.8-.8 25.8 6.5 20.5 12.4Z"/></svg><span aria-live="polite">お気に入りに追加</span></button>
+   <button type="button" class="favorites" onclick="openFavorites()"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 6h13M8 12h13M8 18h13M3 6h.6M3 12h.6M3 18h.6"/></svg>お気に入り一覧</button>
+  </div>
+  <div class="itemHelp" role="group" aria-labelledby="itemHelpTitle">
+   <h2 id="itemHelpTitle">この製品のサポート</h2>
+   <a href="#productFAQ"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 19H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6l-6 3zM9.5 8.5a2.5 2.5 0 1 1 4 2C12 11.4 12 12 12 12.5M12 15h.01"/></svg>よくある質問</a>
+   
+   <button type="button" aria-haspopup="dialog" onclick="itemIndex=24;help()"><svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="4" y="4" width="16" height="18" rx="2"/><rect x="8" y="2" width="8" height="5" rx="1.5" fill="white"/><path d="m8 14 3 3 5-6"/></svg>購入前の確認・取扱説明書</button>
+  </div>
+ </div></div></div><div class="productExtra">
  <nav aria-label="商品詳細メニュー"><a href="#features">特徴・仕様</a><a href="#usage">使い方</a><a href="#productFAQ">よくある質問</a><a href="#reviews">レビュー</a></nav>
  <div id="features"><div class="featureCopy"><img loading="lazy" src="/img/detail/504-1.jpg" alt="E26 ノスタルジア GLOBE ゴールドの紹介"><div><small>FEATURES</small><h2>夕暮れを思わせる深い電球色</h2><p>2000Kの暖かな色と、ガラスの奥の繊細な光。ソファ脇に置いて静かな時間を過ごしたいときに。</p></div></div>
  <h3>製品仕様</h3><dl><dt>口金</dt><dd>E26</dd><dt>消費電力</dt><dd>3.5W</dd><dt>全光束</dt><dd>200lm</dd><dt>色温度</dt><dd>2,000K</dd></dl></div>
@@ -74,4 +81,4 @@
 <dialog><button id="closeBtn" aria-label="閉じる">×</button><article></article></dialog>
 <dialog id="diagram"><button aria-label="閉じる" onclick="this.closest('dialog').close()">×</button><div><img alt=""></div></dialog>
 
-<script src="/js/store.js"></script><script src="/js/ratings.js"></script><script src="/js/product.js"></script></body></html>
+<script src="/js/store.js?v=1214a"></script><script src="/js/ratings.js"></script><script src="/js/product.js"></script></body></html>

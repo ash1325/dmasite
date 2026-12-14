@@ -632,3 +632,32 @@ article a.line span{display:block;font-size:13px}
 
 #login{max-width:10em;overflow-wrap:anywhere}
 @media(max-width:650px){#login{max-width:6em}}
+
+/* Product actions */
+.productTools{--edge:#cdbca9;--color:#80502a;--tint:#f2e9dd;--radius:3px;--pill:3px;margin-top:12px}
+.smart .productTools{--edge:#bdcdd7;--color:#2d536b;--tint:#eff4f7;--radius:16px;--pill:32px}
+.wishActions{display:grid;grid-template-columns:1.12fr 1fr;gap:10px}
+.productTools :is(button,a){display:flex;align-items:center;gap:10px;min-height:48px;font-size:14px;font-weight:500;line-height:1.5;transition:background .18s,border-color .18s}
+.productTools svg{flex:none;color:var(--color)}
+.wishActions button{justify-content:center;border:1px solid var(--edge);border-radius:var(--pill);background:white;padding:10px 5px}
+.wishActions .save{border-color:var(--color);color:var(--color);font-weight:bold}
+.wishActions [aria-pressed=true]{background:var(--tint)}
+.wishActions [aria-pressed=true] svg{fill:currentColor}
+.itemHelp{margin-top:23px;background:var(--tint);border-radius:var(--radius);padding:16px 18px 18px}
+.itemHelp #itemHelpTitle{margin:0 0 11px;font:600 14px/1.6 sans-serif;letter-spacing:.055em;color:var(--color)}
+.itemHelp :is(a,button){text-align:left;width:100%;background:white;padding:12px 16px;gap:14px}
+.itemHelp a:first-of-type{border-radius:calc(var(--radius)*.6) calc(var(--radius)*.6) 0 0}
+.itemHelp button{border-radius:0 0 calc(var(--radius)*.6) calc(var(--radius)*.6)}
+.itemHelp a+*{border-top:1px solid var(--tint)}
+.itemHelp :is(a,button):after{content:'';margin-left:auto;flex:none;width:7px;height:7px;border-right:1.6px solid var(--color);border-bottom:1.6px solid var(--color);transform:rotate(-45deg)}
+.itemHelp a[href="#productFAQ"]:after{transform:rotate(45deg)}
+.productTools :is(a,button):hover{text-decoration:none;background:color-mix(in srgb,var(--color) 12%,white);border-color:var(--color)}
+.productTools :focus-visible{outline:2px solid var(--color);outline-offset:2px}
+@media(max-width:440px),(min-width:761px) and (max-width:970px){
+ .wishActions{gap:6px}
+ .wishActions button{font-size:12px;gap:5px}
+ .wishActions svg{width:16px}
+ .itemHelp{padding:12px}
+ .itemHelp :is(a,button){font-size:13px;gap:10px;padding-inline:12px}
+}
+@media(max-width:355px){.wishActions{grid-template-columns:1fr}}
