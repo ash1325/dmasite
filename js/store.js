@@ -90,12 +90,8 @@ function checkoutDemo(){
  cart={};syncStore()
 
 }
-const favoriteButton=document.createElement('button')
-favoriteButton.id='savedItems'
-favoriteButton.setAttribute('aria-haspopup','dialog')
-favoriteButton.innerHTML=`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M12 21 3.5 12.4C-1.8 6.5 6.2-.8 12 5.8 17.8-.8 25.8 6.5 20.5 12.4Z"/></svg><span aria-live="polite"></span>`
+const favoriteButton=$('#savedItems')
 favoriteButton.onclick=openFavorites
-$('#bag').before(favoriteButton)
 function openFavorites(){
  if(signedIn)return location.assign(pageURL('mypage')+'#favorites')
  const rows=[...activeFavorites()].map(i=>`<a class="line" href="${productURL(i)}">${products[i][1]}　${price(i)} →</a>`)
@@ -165,9 +161,12 @@ function updateAmount(){
 }
 function syncStore(){
  try{sessionStorage.setItem('edisonStore',JSON.stringify({cart,memberType,signedIn,saved:saved.map(set=>[...set])}))}catch{}
- $('#login').textContent=signedIn?profile().surname+'様':'ログイン'
+ const memberName=signedIn?profile().surname+'様':''
+ $('#login .customerName').textContent=memberName
+ $('#login .accountLabel').textContent=signedIn?'マイページ':'ログイン'
+ $('#login').setAttribute('aria-label',signedIn?memberName+'のマイページ':'ログイン')
  const size=activeFavorites().size
- favoriteButton.querySelector('span').textContent=size||''
+ $('#favoriteCount').textContent=size||''
  favoriteButton.setAttribute('aria-label',`お気に入り（${size}件）`)
  if(signedIn)favoriteButton.removeAttribute('aria-haspopup')
  else favoriteButton.setAttribute('aria-haspopup','dialog')
@@ -262,7 +261,6 @@ function saveProduct(i){
  detail(i)
  $('#units').value=count;updateAmount()
 }
-$('#bag').removeAttribute('aria-haspopup')
 $('#bag').onclick=basket;$('#closeBtn').onclick=()=>panel.close()
 
 document.querySelectorAll('.brands button').forEach((button,i)=>{
