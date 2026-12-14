@@ -645,11 +645,11 @@ article a.line span{display:block;font-size:13px}
 .wishActions [aria-pressed=true] svg{fill:currentColor}
 .itemHelp{margin-top:23px;background:var(--tint);border-radius:var(--radius);padding:16px 18px 18px}
 .itemHelp #itemHelpTitle{margin:0 0 11px;font:600 14px/1.6 sans-serif;letter-spacing:.055em;color:var(--color)}
-.itemHelp :is(a,button){text-align:left;width:100%;background:white;padding:12px 16px;gap:14px}
-.itemHelp a:first-of-type{border-radius:calc(var(--radius)*.6) calc(var(--radius)*.6) 0 0}
-.itemHelp button{border-radius:0 0 calc(var(--radius)*.6) calc(var(--radius)*.6)}
-.itemHelp a+*{border-top:1px solid var(--tint)}
-.itemHelp :is(a,button):after{content:'';margin-left:auto;flex:none;width:7px;height:7px;border-right:1.6px solid var(--color);border-bottom:1.6px solid var(--color);transform:rotate(-45deg)}
+.itemHelp a{text-align:left;width:100%;background:white;padding:12px 16px;gap:14px}
+.itemHelp a:first-of-type{border-top-left-radius:calc(var(--radius)*.6);border-top-right-radius:calc(var(--radius)*.6)}
+.itemHelp a:last-of-type{border-bottom-left-radius:calc(var(--radius)*.6);border-bottom-right-radius:calc(var(--radius)*.6)}
+.itemHelp a+a{border-top:1px solid var(--tint)}
+.itemHelp a:after{content:'';margin-left:auto;flex:none;width:7px;height:7px;border-right:1.6px solid var(--color);border-bottom:1.6px solid var(--color);transform:rotate(-45deg)}
 .itemHelp a[href="#productFAQ"]:after{transform:rotate(45deg)}
 .productTools :is(a,button):hover{text-decoration:none;background:color-mix(in srgb,var(--color) 12%,white);border-color:var(--color)}
 .productTools :focus-visible{outline:2px solid var(--color);outline-offset:2px}
@@ -658,6 +658,6 @@ article a.line span{display:block;font-size:13px}
  .wishActions button{font-size:12px;gap:5px}
  .wishActions svg{width:16px}
  .itemHelp{padding:12px}
- .itemHelp :is(a,button){font-size:13px;gap:10px;padding-inline:12px}
+ .itemHelp a{font-size:13px;gap:10px;padding-inline:12px}
 }
 @media(max-width:355px){.wishActions{grid-template-columns:1fr}}
