@@ -200,7 +200,7 @@ html{scroll-padding-top:155px}
 .faqPage details p{margin:12px 28px 0 32px;line-height:2}
 .faqPage details:last-child{border-bottom:1px solid #8886}
 .faqPage em{display:block;color:var(--accent);font:normal 12px/2 sans-serif}
-.topics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.topics{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:12px}
 .topics button{border-radius:8px;padding:22px 4px}
 .topics span{display:block;font-size:12px;margin-top:4px}
 .topics svg{display:block;margin:0 auto 12px;width:30px;fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}
@@ -211,7 +211,8 @@ html{scroll-padding-top:155px}
  .searchBar .cta{min-width:55px;padding:14px 8px}
  .searchBar input{padding:14px 8px;font-size:16px}
  .keywords button{padding:6px 11px}
- .topics{grid-template-columns:repeat(2,1fr);gap:8px}
+ .topics{grid-auto-flow:row;grid-template-columns:repeat(2,1fr);gap:8px}
+ .topics button:last-child:nth-child(odd){grid-column:1/-1}
  .topics button{font-size:12px}
  .topics span{font-size:11px}
 }
